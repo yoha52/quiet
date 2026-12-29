@@ -508,6 +508,7 @@ pub struct Workspace {
     pub settings_from: View,
     /// A phone's way back (「‹」 and the edge swipe).
     pub phone_nav: crate::phone_nav::PhoneNav,
+      pub(crate) swipe: crate::swipe_nav::SwipeNav,
     pub phone: crate::phone::Phone,
     /// 回收站 was opened from a phone's 设置 list, so its 返回 goes back there.
     pub trash_from_settings: bool,
