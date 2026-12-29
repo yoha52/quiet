@@ -69,7 +69,15 @@ impl Workspace {
         let up = up.map(|id| self.up_target(&id, cx).into_any_element());
         Some(phone_nav::back_button(phone_nav::name(&target, &self.entries), lit, up, cx.listener(|w, _, window, cx| w.go_back(window, cx))))
     }
-
+    /// Two-finger trackpad swipe: 后退 / 前进, desktop only.
+    pub(crate) fn swipe_scroll(&mut self, ev: &ScrollWheelEvent, window: &mut Window, cx: &mut Context<Self>) {
+        if cfg!(any(mobile, target_family = "wasm")) { return }
+        match self.swipe.on_scroll(ev) {
+            Some(crate::swipe_nav::Swipe::Back) => self.go(Dir::Back, window, cx),
+            Some(crate::swipe_nav::Swipe::Forward) => self.go(Dir::Forward, window, cx),
+            None => {}
+        }
+    }
     pub(crate) fn back_gesture(&mut self, ev: &BackGestureEvent, window: &mut Window, cx: &mut Context<Self>) {
         let can = self.back_target().is_some();
         if self.phone_nav.gesture(ev, can) && let Some(e) = self.editor.clone() { e.update(cx, |e, cx| e.step_aside(window, cx)); }
