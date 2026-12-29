@@ -871,6 +871,7 @@ impl Workspace {
             quick_made: None,
             settings_from: View::Default,
             phone_nav: Default::default(),
+            swipe: Default::default(),
             phone: Default::default(),
             trash_from_settings: false,
             settings: settings_view,
