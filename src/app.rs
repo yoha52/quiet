@@ -3466,6 +3466,7 @@ impl Workspace {
             }))
             // On the window, which stays put: the gesture is delivered where it started.
             .when(can_swipe, |d| d.on_back_gesture(cx.listener(|w, ev: &BackGestureEvent, window, cx| w.back_gesture(ev, window, cx))))
+            .on_scroll_wheel(cx.listener(|w, ev: &ScrollWheelEvent, window, cx| w.swipe_scroll(ev, window, cx)))         
             .children(under_keyboard)
             .children(swipe_down)
             .children(sidebar.map(|s| crate::app::regions::part(div().flex_none().h_full(), &self.parts.sidebar, &self.focus)
